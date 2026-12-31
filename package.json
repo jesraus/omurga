@@ -1,0 +1,43 @@
+{
+  "name": "omurga",
+  "version": "0.1.0",
+  "description": "Yapay zekaların ortak beyni ve sinir sistemi: hatırlar, işi dağıtır, limit dolunca devreder.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "omurga": "omurga.mjs"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=4 test/*.test.mjs",
+    "exe": "node exe/derle.mjs"
+  },
+  "files": [
+    "omurga.mjs",
+    "src",
+    "panel",
+    "skill",
+    "lisanslar",
+    "LICENSE",
+    "UCUNCU-TARAF.md"
+  ],
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "resedit": "3.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jesraus/omurga.git"
+  },
+  "author": "jesraus",
+  "keywords": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "gemini",
+    "skill",
+    "memory"
+  ]
+}

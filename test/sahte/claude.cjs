@@ -1,0 +1,3 @@
+// Sahte Claude: yalnız kullanım sorusuna cevap verir.
+let k = ''; process.stdin.on('data', (d) => { k += d; const l = k.split('\n'); k = l.pop(); for (const s of l) { const o = JSON.parse(s); if (o.type === 'control_request') console.log(JSON.stringify({ type: 'control_response', response: { request_id: o.request_id, response: o.request.subtype === 'get_usage' ? { rate_limits: { limits: [{ group: 'session', percent: Number(process.env.SAHTE_YUZDE || 10), resets_at: '2099-01-01T00:00:00Z' }, { group: 'week', percent: 100, resets_at: '2099-01-01T00:00:00Z', scope: { model: { display_name: 'Fable' } } }] } } : {} } })); } });
+setTimeout(() => process.exit(), 20000).unref?.();
