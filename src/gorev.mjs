@@ -21,6 +21,7 @@ function istekMetni({ tur, istek, dosyalar, kabuk, komut, cikti, kok }) {
     `# Kurallar\n\n${[
       g.yazar ? 'Yalnız isteneni yap, başka yeri düzeltme veya yeniden biçimlendirme. Dosyanın mevcut yazım düzenine uy.' : 'Hiçbir dosyayı değiştirme. Bulduğunu dosya adı ve satır numarasıyla söyle.',
       ...(tur === 'gorsel' ? [`Görsel üretme aracını en yüksek kaliteyle kullan ve çıkan dosyayı şu klasöre koy: ${cikti}. Kodla çizim ya da yer tutucu yapma. Aracın yoksa bunu açıkça söyle.`] : []),
+      ...(tur === 'guvenlik' ? ['Yalnız bu projenin kendi kodunda güvenlik açığı ara: komut/SQL enjeksiyonu, yol geçişi, koda sızmış anahtar veya parola, zayıf ya da eksik yetkilendirme, doğrulanmadan çalıştırılan girdi, güvensiz dış çağrı. Her bulgu için dosya:satır, hangi durumda ne olur ve kısa düzeltme yaz, en önemliden başla. Dışarıya istek atma, başka bir sisteme dokunma, sömürü (exploit) ya da saldırı kodu yazma; iş bu projenin açıklarını bulup bildirmek.'] : []),
       ...(kabuk ? [] : ['Kabuk komutu çalıştırma, yalnız dosya araçlarını kullan.']),
       ...(komut ? ['İş bitince şu komut çalıştırılıp sonucu denetlenecek: ' + komut] : []),
       'Dosya silme, commit, push, yayın ve paket kurma yok.', GIZLILIK_NOTU,

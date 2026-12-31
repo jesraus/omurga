@@ -12,6 +12,7 @@ export const GOREVLER = {
   belge: { ad: 'Belge ve metin', ne: 'README, açıklama, çeviri, düzenleme', yazar: true },
   arastirma: { ad: 'Araştırma', ne: 'Projede arama, okuma, özet çıkarma', yazar: false },
   inceleme: { ad: 'Kod inceleme', ne: 'Yazılan kodu ikinci bir gözle denetleme', yazar: false },
+  guvenlik: { ad: 'Güvenlik incelemesi', ne: 'Projenin kendi kodunda açık arama: enjeksiyon, sızan anahtar, yol geçişi, zayıf yetki', yazar: false },
   gorsel: { ad: 'Görsel üretimi', ne: 'Resim, ikon, kapak', yazar: true },
   'buyuk-kod': { ad: 'Büyük kodlama', ne: 'Mimari, çok dosyalı özellik, zor hata', yazar: true },
 };
@@ -25,6 +26,7 @@ const VARSAYILAN = {
     belge: { motor: 'gemini', model: 'gemini-4-neon-medium' },
     arastirma: { motor: 'gemini', model: 'gemini-4-neon-high' },
     inceleme: { motor: 'codex', model: '' },
+    guvenlik: { motor: 'deepseek', model: '' },
     gorsel: { motor: 'codex', model: '' },
     'buyuk-kod': { motor: 'ana', model: '' },
   },

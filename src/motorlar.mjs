@@ -71,10 +71,10 @@ function claudeIsle(o, s) {
 export const MOTORLAR = {
   claude: { komut: 'claude', arg: claudeArg, isle: claudeIsle, kabuk: false },
   deepseek: {
-    komut: 'claude', arg: (x) => claudeArg({ ...x, model: x.model || 'deepseek-v4-pro' }), isle: claudeIsle, kabuk: false,
+    komut: 'claude', arg: (x) => claudeArg({ ...x, model: x.model || process.env.OMURGA_DEEPSEEK_MODEL || 'deepseek-v4-pro' }), isle: claudeIsle, kabuk: false,
     hazir: () => !!process.env.DEEPSEEK_API_KEY,
     // Ayrı ayar klasörü: Claude hesabının oturumu DeepSeek'e hiç gitmez.
-    ortam: () => ({ ANTHROPIC_BASE_URL: 'https://api.deepseek.com/anthropic', ANTHROPIC_AUTH_TOKEN: process.env.DEEPSEEK_API_KEY, ANTHROPIC_SMALL_FAST_MODEL: 'deepseek-flash', CLAUDE_CONFIG_DIR: path.join(EV, 'deepseek-oturum') }),
+    ortam: () => ({ ANTHROPIC_BASE_URL: process.env.OMURGA_DEEPSEEK_URL || 'https://api.deepseek.com/anthropic', ANTHROPIC_AUTH_TOKEN: process.env.DEEPSEEK_API_KEY, ANTHROPIC_SMALL_FAST_MODEL: process.env.OMURGA_DEEPSEEK_KUCUK || 'deepseek-flash', CLAUDE_CONFIG_DIR: path.join(EV, 'deepseek-oturum') }),
   },
   codex: {
     komut: 'codex', kabuk: true,
@@ -113,7 +113,7 @@ export function hazirMi(ad) {
 
 // Antigravity'nin model listesi, bir gün saklanır. İstenen model kalkmışsa aynı aileden biri seçilir.
 export async function modeller(ad) {
-  if (ad === 'deepseek') return ['deepseek-v4-pro', 'deepseek-flash'];
+  if (ad === 'deepseek') return (process.env.OMURGA_DEEPSEEK_MODELLER || 'deepseek-v4-pro,deepseek-flash').split(',').map((x) => x.trim()).filter(Boolean);
   if (ad === 'claude') return ['opus', 'sonnet', 'haiku'];
   if (ad !== 'gemini') return [];
   const p = path.join(EV, 'modeller.json'), e = okuJson(p); if (e?.t > Date.now() - 864e5 && e.gemini?.length) return e.gemini;

@@ -5,6 +5,7 @@
 - **Hatırlar.** Claude, ChatGPT (Codex) ve Gemini (Antigravity) aynı hafızayı okur. Nerede kaldığın her işten sonra yazılır.
 - **Dağıtır.** Claude ufak kodlamayı, testi ve belgeyi arka planda Gemini Neon'a, incelemeyi ve görseli Codex'e verir. Sonucu kendisi denetler.
 - **Devreder.** Claude'un limiti %99 olunca iş, sohbetle birlikte Codex'e geçer. DeepSeek tanımlıysa sıranın sonunda bekler. Limit açılınca Claude yapılanı okuyup sürdürür.
+- **Denetler.** "Güvenlik incelemesi" görevi senin kendi projende açık arar (salt okunur, dosya değiştirmez). Varsayılanı DeepSeek, panelden değişir.
 
 ![Görev dağılımı ekranı](belge/ekran.png)
 
@@ -23,7 +24,7 @@ omurga kur
 
 Sonra yeni bir Claude Code sohbeti aç. Başka bir şey yapman gerekmez.
 
-DeepSeek için `DEEPSEEK_API_KEY` ortam değişkenini tanımla. Kullanımı ücretlidir.
+DeepSeek için `DEEPSEEK_API_KEY` ortam değişkenini tanımla. Resmi DeepSeek yerine kendi uç noktanı (ör. bir vekil sağlayıcı) kullanacaksan adresi `OMURGA_DEEPSEEK_URL`, modeli `OMURGA_DEEPSEEK_MODEL`, panelde görünecek model listesini `OMURGA_DEEPSEEK_MODELLER` ile verirsin. Uç noktanın Anthropic API biçimiyle uyumlu olması gerekir. Kullanımı ücretlidir.
 
 ## Ayarlar
 
