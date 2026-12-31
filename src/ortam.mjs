@@ -9,7 +9,7 @@ export const WINDOWS = process.platform === 'win32';
 export const KULLANICI = process.env.OMURGA_KULLANICI || os.homedir();
 export const EV = process.env.OMURGA_EV || path.join(KULLANICI, '.omurga');
 export const KOK = EXE ? path.dirname(process.execPath) : path.resolve(import.meta.dirname, '..');
-export const SURUM = '0.2.0';
+export const SURUM = '0.3.0';
 
 // Panel ve skill dosyaları: exe'de içine gömülü, değilse diskte.
 export const varlik = (ad) => (EXE ? Buffer.from(sea.getAsset(ad)) : fs.readFileSync(path.join(KOK, ad)));

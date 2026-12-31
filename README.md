@@ -6,6 +6,7 @@
 - **Dağıtır.** Claude ufak kodlamayı, testi ve belgeyi arka planda Gemini Neon'a, incelemeyi ve görseli Codex'e verir. Sonucu kendisi denetler.
 - **Devreder.** Claude'un limiti %99 olunca iş, sohbetle birlikte Codex'e geçer. DeepSeek tanımlıysa sıranın sonunda bekler. Limit açılınca Claude yapılanı okuyup sürdürür.
 - **Denetler.** "Güvenlik incelemesi" görevi senin kendi projende açık arar (salt okunur, dosya değiştirmez). Varsayılanı DeepSeek, panelden değişir.
+- **Konuşursun.** Panelin Sohbet sekmesinden doğrudan Claude, DeepSeek, Codex ya da Gemini ile konuşursun; her birinin kendi hafızası var, dosyaya dokunmaz.
 
 ![Görev dağılımı ekranı](belge/ekran.png)
 

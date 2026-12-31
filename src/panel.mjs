@@ -38,6 +38,17 @@ const YOL = {
   // Sayfa açıkken bir yapay zeka yazdıysa üstüne yazılmaz.
   'POST /api/beyin-yaz': async (g) => { if (typeof g.metin !== 'string' || g.metin.length > 1e6) throw hata(400, 'Metin çok uzun.'); const p = beyinDosyasi(g.ad), m = oku(p, ''); if (m && ozetle(m) !== g.surum) throw hata(409, 'Bu dosya sen yazarken değişti. Yeniden aç.'); yaz(p, g.metin); return { surum: ozetle(g.metin) }; },
   'POST /api/dene': async (g) => { if (!Object.hasOwn(MOTOR_ADLARI, g.motor)) throw hata(400, 'Tanınmıyor.'); const k = path.join(EV, 'deneme'); fs.mkdirSync(k, { recursive: true }); const r = await calistir(g.motor, { istek: 'Bu bir Omurga görevidir. Araç kullanma. Yalnız "hazır" yaz.', kok: k, sure: 9e4 }); return { tamam: r.tamam, sure: r.sure, hata: r.hata }; },
+  // Panelden doğrudan sohbet. İş gibi çalışır ama dosya değiştirmez; her motorun kendi konuşma hafızası (devam) vardır.
+  'POST /api/sohbet': async (g) => {
+    if (!Object.hasOwn(MOTOR_ADLARI, g.motor)) throw hata(400, 'Tanınmıyor.');
+    const h = hazirMi(g.motor); if (!h.hazir) throw hata(400, h.neden);
+    const mesaj = String(g.mesaj || '').trim(); if (!mesaj) throw hata(400, 'Boş mesaj.'); if (mesaj.length > 8000) throw hata(400, 'Mesaj çok uzun.');
+    const k = path.join(EV, 'sohbet'); fs.mkdirSync(k, { recursive: true });
+    const devam = typeof g.oturum === 'string' && /^[\w-]{1,80}$/.test(g.oturum) ? g.oturum : '';
+    const r = await calistir(g.motor, { istek: mesaj, kok: k, yaz: false, sure: 12e4, devam });
+    if (!r.tamam) throw hata(502, r.hata || 'Yanıt alınamadı.');
+    return { metin: r.metin, oturum: r.oturum, model: r.model, sure: r.sure };
+  },
   'POST /api/kur': async () => ({ yapilan: kur() }),
   'POST /api/kaldir': async () => ({ yapilan: kaldir() }),
 };

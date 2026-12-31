@@ -2,7 +2,7 @@
 const ANAHTAR = document.querySelector('meta[name=omurga-panel]').content;
 const PENCERE = Math.random().toString(36).slice(2), BASLIK = { 'x-omurga': ANAHTAR, 'x-pencere': PENCERE };
 const ana = document.getElementById('ana');
-let D = null, M = {}, acikKayit = 'ben', acikIsler = new Set();
+let D = null, M = {}, acikKayit = 'ben', acikIsler = new Set(), sohbetGecmis = [], sohbetOturum = {}, sohbetMotor = '';
 
 const el = (ad, oz = {}, ...cocuk) => {
   const e = document.createElement(ad);
@@ -113,6 +113,41 @@ const SAYFA = {
         const d = el('details', { class: 'is', open: acikIsler.has(x.id), ontoggle: () => { if (d.open) { acikIsler.add(x.id); doldur(); } else acikIsler.delete(x.id); } }, el('summary', {}, el('span', { class: `nokta ${x.durum === 'hata' ? 'hata' : x.durum === 'sürüyor' ? 'suruyor' : ''}`, title: x.durum }), el('span', {}, x.istek || x.tur), el('span', { class: 'soluk kucuk' }, `${x.tur} · ${x.motor.split(' ')[0]}`)), ic);
         return d;
       })) : el('div', { class: 'kart ic soluk' }, 'Henüz iş yok. Claude ilk işi dağıtınca burada görünür.'),
+    ];
+  },
+  sohbet() {
+    const hazir = Object.entries(D.motorlar).filter(([, x]) => x.hazir);
+    if (!D.motorlar[sohbetMotor]?.hazir) sohbetMotor = D.motorlar[D.ayar.ana]?.hazir ? D.ayar.ana : (hazir[0]?.[0] || 'claude');
+    const akis = el('div', { class: 'akis' });
+    const cizAkis = () => akis.replaceChildren(...(sohbetGecmis.length
+      ? sohbetGecmis.map((x) => el('div', { class: 'balon ' + x.rol }, el('span', { class: 'kim' }, x.ad), el('div', { class: 'metin' }, x.metin)))
+      : [el('p', { class: 'soluk kucuk orta' }, `${D.adlar[sohbetMotor]} ile konuş. Dosya değiştirmez, yalnız yanıtlar.`)]));
+    cizAkis();
+    const girdi = el('textarea', { class: 'girdi', rows: 1, placeholder: 'Mesaj yaz, Enter ile gönder', spellcheck: false, 'aria-label': 'Mesaj' });
+    const dugme = el('button', { class: 'asil' }, 'Gönder');
+    let mesgul = false;
+    const gonder = async () => {
+      const m = girdi.value.trim(); if (!m || mesgul) return;
+      mesgul = true; dugme.disabled = true; girdi.value = ''; girdi.style.height = 'auto';
+      sohbetGecmis.push({ rol: 'ben', ad: 'Sen', metin: m }); cizAkis();
+      const bekle = el('div', { class: 'balon asistan' }, el('span', { class: 'kim' }, D.adlar[sohbetMotor]), el('div', { class: 'nokta3' }, el('span'), el('span'), el('span')));
+      akis.append(bekle); akis.scrollTop = akis.scrollHeight;
+      try {
+        const r = await api('sohbet', { motor: sohbetMotor, mesaj: m, oturum: sohbetOturum[sohbetMotor] || '' });
+        if (r.oturum) sohbetOturum[sohbetMotor] = r.oturum;
+        sohbetGecmis.push({ rol: 'asistan', ad: D.adlar[sohbetMotor] + (r.model ? ` · ${modelAdi(r.model)}` : ''), metin: r.metin || '(boş yanıt)' });
+      } catch (e) { sohbetGecmis.push({ rol: 'asistan hata', ad: D.adlar[sohbetMotor], metin: e.message }); }
+      mesgul = false; dugme.disabled = false; cizAkis(); akis.scrollTop = akis.scrollHeight; girdi.focus();
+    };
+    dugme.addEventListener('click', gonder);
+    girdi.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); gonder(); } });
+    girdi.addEventListener('input', () => { girdi.style.height = 'auto'; girdi.style.height = Math.min(girdi.scrollHeight, 160) + 'px'; });
+    return [
+      el('h1', {}, 'Sohbet'),
+      el('p', { class: 'soluk' }, 'Panelden doğrudan yapay zekayla konuş. Her motorun kendi konuşma hafızası var; dosya değiştirmez.'),
+      el('div', { class: 'satir' }, el('span', {}, el('b', {}, 'Kiminle?')), el('span', { class: 'secim' }, el('select', { 'aria-label': 'Yapay zeka', onchange: (o) => { sohbetMotor = o.target.value; ciz(); } }, hazir.map(([m, x]) => el('option', { value: m, selected: m === sohbetMotor }, x.ad))))),
+      el('div', { class: 'kart sohbet' }, akis, el('div', { class: 'sohbet-alt' }, girdi, dugme)),
+      sohbetGecmis.length ? el('div', { class: 'uc' }, el('button', { onclick: () => { sohbetGecmis = []; sohbetOturum = {}; ciz(); } }, 'Konuşmayı temizle')) : null,
     ];
   },
 };

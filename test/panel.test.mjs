@@ -22,3 +22,9 @@ test('beyin düzenlenir, bu arada değişen dosyanın üstüne yazılmaz', async
   y('p/AGENTS.md'); hatirla(path.join(T, 'p'), 'ilk'); const a = await api('beyin', { ad: 'p' }); assert.match(a.metin, /ilk/);
   assert.equal((await api('beyin-yaz', { ad: 'p', metin: a.metin + '\nelle\n', surum: a.surum })).kod, 200); assert.equal((await api('beyin-yaz', { ad: 'p', metin: 'ezdi', surum: a.surum })).kod, 409); assert.match((await api('beyin', { ad: 'p' })).metin, /elle/);
 });
+test('sohbet: mesaj motora gider, yanıt ve oturum döner, boş ve tanınmayan reddedilir', async () => {
+  const r = await api('sohbet', { motor: 'gemini', mesaj: 'merhaba' });
+  assert.equal(r.kod, 200); assert.equal(r.metin, 'Neon düzeltti.'); assert.equal(r.oturum, 'agy-1');
+  assert.equal((await api('sohbet', { motor: 'gemini', mesaj: '   ' })).kod, 400);
+  assert.equal((await api('sohbet', { motor: 'yok', mesaj: 'x' })).kod, 400);
+});
